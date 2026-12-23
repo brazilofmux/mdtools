@@ -92,6 +92,8 @@
  *            no-ops: the saved file keeps the temp file's default mode,
  *            and ownership transfer is meaningless in the emulator.
  */
+/* The guest libc declares mkstemp since 2026-11; this one keeps its own name. */
+#define mkstemp mdfix_mkstemp
 static int mkstemp(char *template_path) {
     size_t len = strlen(template_path);
     int attempt;

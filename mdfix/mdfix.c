@@ -94,6 +94,8 @@
  *            no-ops: the saved file keeps the temp file's default mode,
  *            and ownership transfer is meaningless in the emulator.
  */
+/* The guest libc declares mkstemp since 2026-11; this one keeps its own name. */
+#define mkstemp mdfix_mkstemp
 static int mkstemp(char *template_path) {
     size_t len = strlen(template_path);
     int attempt;
@@ -124,14 +126,14 @@ static int fchown(int fd, unsigned int uid, unsigned int gid) {
 #endif
 
 
-#line 128 "mdfix.c"
+#line 130 "mdfix.c"
 static const int mdfix_scanner_start = 14;
 static const int mdfix_scanner_error = -1;
 
 static const int mdfix_scanner_en_main = 14;
 
 
-#line 127 "mdfix.rl"
+#line 129 "mdfix.rl"
 
 
 #define MAX_LINE  8192
@@ -5353,7 +5355,7 @@ static void run_scanner(struct scan_ctx *ctx, const char *input, int len)
     ctx->oi = 0;
 
     
-#line 5357 "mdfix.c"
+#line 5359 "mdfix.c"
 	{
 	cs = mdfix_scanner_start;
 	ts = 0;
@@ -5361,20 +5363,20 @@ static void run_scanner(struct scan_ctx *ctx, const char *input, int len)
 	act = 0;
 	}
 
-#line 5365 "mdfix.c"
+#line 5367 "mdfix.c"
 	{
 	if ( p == pe )
 		goto _test_eof;
 	switch ( cs )
 	{
 tr0:
-#line 5771 "mdfix.rl"
+#line 5773 "mdfix.rl"
 	{{p = ((te))-1;}{
                 EMIT_CHAR((*p));
             }}
 	goto st14;
 tr1:
-#line 5515 "mdfix.rl"
+#line 5517 "mdfix.rl"
 	{te = p+1;{
                 if (!ctx->do_chicago_punct) {
                     EMIT_DATA(ts, te);
@@ -5414,7 +5416,7 @@ tr1:
             }}
 	goto st14;
 tr2:
-#line 5377 "mdfix.rl"
+#line 5379 "mdfix.rl"
 	{te = p+1;{
                 if (!ctx->editorial || ctx->no_arrow_aside) {
                     /* Arrows are notation here (A -> B pipelines, ISD node ->
@@ -5451,19 +5453,19 @@ tr2:
             }}
 	goto st14;
 tr7:
-#line 5370 "mdfix.rl"
+#line 5372 "mdfix.rl"
 	{te = p+1;{
                 EMIT_DATA(ts, te);
             }}
 	goto st14;
 tr8:
-#line 5370 "mdfix.rl"
+#line 5372 "mdfix.rl"
 	{{p = ((te))-1;}{
                 EMIT_DATA(ts, te);
             }}
 	goto st14;
 tr12:
-#line 5706 "mdfix.rl"
+#line 5708 "mdfix.rl"
 	{te = p+1;{
                 if (!ctx->skip_abbrev && ctx->do_chicago_abbrev) {
                     /* Word-boundary guard */
@@ -5487,7 +5489,7 @@ tr12:
             }}
 	goto st14;
 tr15:
-#line 5751 "mdfix.rl"
+#line 5753 "mdfix.rl"
 	{te = p+1;{
                 if (!ctx->skip_abbrev && ctx->do_chicago_abbrev) {
                     int at_boundary = (ts == input)
@@ -5508,7 +5510,7 @@ tr15:
             }}
 	goto st14;
 tr17:
-#line 5729 "mdfix.rl"
+#line 5731 "mdfix.rl"
 	{te = p+1;{
                 if (!ctx->skip_abbrev && ctx->do_chicago_abbrev) {
                     int at_boundary = (ts == input)
@@ -5531,13 +5533,13 @@ tr17:
             }}
 	goto st14;
 tr18:
-#line 5771 "mdfix.rl"
+#line 5773 "mdfix.rl"
 	{te = p+1;{
                 EMIT_CHAR((*p));
             }}
 	goto st14;
 tr21:
-#line 5645 "mdfix.rl"
+#line 5647 "mdfix.rl"
 	{te = p+1;{
                 /* Before the mark is emitted, while `out` still ends at the
                  * character in front of it. */
@@ -5564,7 +5566,7 @@ tr21:
             }}
 	goto st14;
 tr25:
-#line 5557 "mdfix.rl"
+#line 5559 "mdfix.rl"
 	{te = p+1;{
                 /*
                  * Either Chicago flag answers "is this run an ellipsis?"
@@ -5615,13 +5617,13 @@ tr25:
             }}
 	goto st14;
 tr29:
-#line 5771 "mdfix.rl"
+#line 5773 "mdfix.rl"
 	{te = p;p--;{
                 EMIT_CHAR((*p));
             }}
 	goto st14;
 tr32:
-#line 5607 "mdfix.rl"
+#line 5609 "mdfix.rl"
 	{te = p;p--;{
                 int run = (int)(te - ts);
 
@@ -5660,7 +5662,7 @@ tr32:
             }}
 	goto st14;
 tr33:
-#line 5671 "mdfix.rl"
+#line 5673 "mdfix.rl"
 	{te = p+1;{
                 if (!ctx->skip_punct2 || !ctx->do_chicago_punct2) {
                     /* Check context for conservative swap */
@@ -5696,7 +5698,7 @@ tr33:
             }}
 	goto st14;
 tr35:
-#line 5439 "mdfix.rl"
+#line 5441 "mdfix.rl"
 	{te = p;p--;{
                 if (!ctx->editorial) {
                     EMIT_DATA(ts, te);
@@ -5709,7 +5711,7 @@ tr35:
             }}
 	goto st14;
 tr36:
-#line 5413 "mdfix.rl"
+#line 5415 "mdfix.rl"
 	{te = p+1;{
                 if (!ctx->editorial) {
                     EMIT_DATA(ts, te);
@@ -5723,7 +5725,7 @@ tr36:
             }}
 	goto st14;
 tr37:
-#line 5451 "mdfix.rl"
+#line 5453 "mdfix.rl"
 	{te = p;p--;{
                 if (!ctx->editorial) {
                     EMIT_DATA(ts, te);
@@ -5736,7 +5738,7 @@ tr37:
             }}
 	goto st14;
 tr38:
-#line 5426 "mdfix.rl"
+#line 5428 "mdfix.rl"
 	{te = p+1;{
                 if (!ctx->editorial) {
                     EMIT_DATA(ts, te);
@@ -5750,7 +5752,7 @@ tr38:
             }}
 	goto st14;
 tr39:
-#line 5463 "mdfix.rl"
+#line 5465 "mdfix.rl"
 	{te = p+1;{
                 /* Check context: is this between word-ish chars? */
                 int prev = ctx->oi - 1;
@@ -5803,7 +5805,7 @@ tr39:
             }}
 	goto st14;
 tr41:
-#line 5370 "mdfix.rl"
+#line 5372 "mdfix.rl"
 	{te = p;p--;{
                 EMIT_DATA(ts, te);
             }}
@@ -5816,7 +5818,7 @@ st14:
 case 14:
 #line 1 "NONE"
 	{ts = p;}
-#line 5820 "mdfix.c"
+#line 5822 "mdfix.c"
 	switch( (*p) ) {
 		case -30: goto tr19;
 		case 32: goto st16;
@@ -5842,7 +5844,7 @@ st15:
 	if ( ++p == pe )
 		goto _test_eof15;
 case 15:
-#line 5846 "mdfix.c"
+#line 5848 "mdfix.c"
 	switch( (*p) ) {
 		case -128: goto st0;
 		case -122: goto st1;
@@ -5886,7 +5888,7 @@ st18:
 	if ( ++p == pe )
 		goto _test_eof18;
 case 18:
-#line 5890 "mdfix.c"
+#line 5892 "mdfix.c"
 	if ( (*p) == 42 )
 		goto st2;
 	goto tr29;
@@ -5935,7 +5937,7 @@ st22:
 	if ( ++p == pe )
 		goto _test_eof22;
 case 22:
-#line 5939 "mdfix.c"
+#line 5941 "mdfix.c"
 	if ( (*p) == 96 )
 		goto tr40;
 	goto st4;
@@ -5954,7 +5956,7 @@ st23:
 	if ( ++p == pe )
 		goto _test_eof23;
 case 23:
-#line 5958 "mdfix.c"
+#line 5960 "mdfix.c"
 	if ( (*p) == 96 )
 		goto st6;
 	goto st5;
@@ -5980,7 +5982,7 @@ st24:
 	if ( ++p == pe )
 		goto _test_eof24;
 case 24:
-#line 5984 "mdfix.c"
+#line 5986 "mdfix.c"
 	switch( (*p) ) {
 		case 46: goto st7;
 		case 116: goto st9;
@@ -6029,7 +6031,7 @@ st25:
 	if ( ++p == pe )
 		goto _test_eof25;
 case 25:
-#line 6033 "mdfix.c"
+#line 6035 "mdfix.c"
 	if ( (*p) == 46 )
 		goto st12;
 	goto tr29;
@@ -6109,7 +6111,7 @@ case 13:
 
 	}
 
-#line 5778 "mdfix.rl"
+#line 5780 "mdfix.rl"
 
 
     ctx->out[ctx->oi] = '\0';
